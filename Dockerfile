@@ -10,7 +10,7 @@ WORKDIR /app
 ARG BUILD_VERSION
 
 ENV GIT_HOST="github.com"
-ENV REPO_OWNER="sitvadm"
+ENV REPO_OWNER="minhtq00"
 ENV REPO_NAME="ha-fusion"
 
 ### remote
@@ -24,6 +24,7 @@ RUN git clone --depth 1 --branch main "https://${GIT_HOST}/${REPO_OWNER}/${REPO_
   rm -rf ./data/*
 
 # second stage
+ARG BUILD_FROM="ghcr.io/home-assistant/aarch64-base:latest"
 FROM $BUILD_FROM
 WORKDIR /rootfs
 
